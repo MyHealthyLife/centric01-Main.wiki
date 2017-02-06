@@ -5,7 +5,7 @@ Description
 Look at: [https://service02-sentencegenerator.herokuapp.com/ws/sentences](https://service02-sentencegenerator.herokuapp.com/ws/sentences?wsdl) for the WSDL document.
 
 ## API documentation:
-- GET /users/data:
+- GET /users/data/{username}:
 Returns a Person object.
 
 *Input parameters*:
@@ -26,6 +26,62 @@ Gives the possibility to delete a user
 
 *Input parameters*:
 - **username**:
+
+***
+
+- GET /measures/{username}/history:
+Gives the possibility to get all the history of the measures
+
+*Input parameters*:
+- **username**:
+
+***
+
+- GET /measures/{username}/{mid}:
+Gives the possibility to get a specific measure of a specific person
+
+*Input parameters*:
+- **username**:
+- **mid**:
+
+***
+
+- PUT /measures/{username}/{mid}:
+Gives the possibility to update a specific measure of a specific person
+
+*Input parameters*:
+- **username**:
+- **mid**:
+
+*Body*:
+- **Measure** object:
+
+***
+
+- POST /measures/{username}/{mid}:
+Gives the possibility to create a specific measure of a specific person
+
+*Input parameters*:
+- **username**:
+- **mid**:
+
+*Body*:
+- **Measure** object:
+
+***
+
+- DELETE /measures/{username}/{mid}:
+Gives the possibility to delete a specific measure of a specific person
+
+*Input parameters*:
+- **username**:
+- **mid**:
+
+***
+
+- GET /measurestypes:
+Gives the possibility to get all the available measure types
+
 
 ***
 
