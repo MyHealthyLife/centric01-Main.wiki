@@ -106,7 +106,7 @@ Returns a random sentence
 
 ***
 
-- GET /sentences:
+- GET /sentences{username}:
 Returns a specific sentence based on the history of the person
 
 *Input parameters*:
@@ -114,8 +114,8 @@ Returns a specific sentence based on the history of the person
 
 ***
 
-- GET /sentences:
-Returns a specific sentence based on the history of the person
+- GET /foods/{username}:
+Returns specific foods based on the history of the person
 
 *Input parameters*:
 - **username**:
