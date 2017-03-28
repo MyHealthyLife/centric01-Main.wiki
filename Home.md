@@ -63,6 +63,47 @@ Deletes a Person from the database. All the related data will be deleted as well
 
 ### FoodHandler (/foods path)
 
+- GET /foods/{username}:
+Returns the suggested foods for that particular user identified by its username. The suggested foods are calculated by the system by analysing all the measures contained in the measure history of a person. E.g. if the user gains weight and is already fat, the system will suggest foods with lower amount of calories.
+
+*Input parameters*:
+- **username**: The username related to the person that wants to retrieve the suggested foods.
+
+***
+
+
+### GoalHandler (/user/goals path)
+
+- GET /user/goals/{username}:
+Returns the goals for all measures to that particular user identified by its username. The username is sent as input by the caller.
+
+*Input parameters*:
+- **username**: The username related to the person that wants to retrieve his/her goals for all the measures available in the system.
+
+***
+
+
+### ListMeasureTypesHandler (/measuretypes path)
+
+- GET /:
+Returns all the measures available in the system. The measures are returned as a list of strings.
+
+*Input parameters*:
+No input parameter is required.
+
+***
+
+
+### PeopleHandler (/people path)
+
+- GET /:
+Returns all the people present in the database of service01. The list of people is returned in a PeopleList.
+
+*Input parameters*:
+No input parameter is required.
+
+***
+
 - GET /measures/{username}/history:
 Gives the possibility to get all the history of the measures
 
