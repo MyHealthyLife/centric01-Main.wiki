@@ -134,55 +134,62 @@ Returns a suggested sentence for that particular user identified by its username
 
 ***
 
-- GET /measures/{username}/history:
-Gives the possibility to get all the history of the measures
+
+### UserMeasuresHandler (/measure path)
+
+- GET /measure/{username}/history:
+Returns the measure history of a specific person identified by its username. The measure history contains all the measures registered in the system for that particular user.
 
 *Input parameters*:
-- **username**:
+- **username**: The username related to the person that wants to retrieve his/her entire measure history
 
 ***
 
-- GET /measures/{username}/{mid}:
-Gives the possibility to get a specific measure of a specific person
+- GET /measure/{username}/{mid}:
+Returns a specific measure (identified by its measure id) of a specific person identified by its username. The object returned is a Measure object and contains all the information regarding that particular measure (such as measure id, measure value, type...)
 
 *Input parameters*:
-- **username**:
-- **mid**:
+- **username**: The username related to the person that wants to retrieve one of his/her measures
+- **mid**: The identifier of the measure the user wants to retrieve
 
 ***
 
 - PUT /measures/{username}/{mid}:
-Gives the possibility to update a specific measure of a specific person
+Updates a specific measure (identified by its measure id) of a specific person identified by its username. The caller must provide the Measure object with the updated values. The object returned is the updated Measure object.
 
 *Input parameters*:
-- **username**:
-- **mid**:
+- **username**: The username related to the person that wants to retrieve one of his/her measures
+- **mid**: The identifier of the measure the user wants to update
 
 *Body*:
-- **Measure** object:
+- **Measure object**: The Measure object containing the updated values for that measure.
 
 ***
 
 - POST /measures/{username}/{mid}:
-Gives the possibility to create a specific measure of a specific person
+Creates a measure for a specific person identified by its username. The caller must provide the Measure object that wants to create. The object returned is the created Measure object.
 
 *Input parameters*:
-- **username**:
-- **mid**:
+- **username**: The username related to the person that wants to create a measures
+- **mid**: The identifier of the measure the user wants to create
 
 *Body*:
-- **Measure** object:
+- **Measure object**: The Measure object containing the measure the user wants to create.
 
 ***
 
 - DELETE /measures/{username}/{mid}:
-Gives the possibility to delete a specific measure of a specific person
+Deletes a specific measure for a specific person identified by its username. The caller must provide the identifier of the Measure object that wants to delete. The object returned is a single Integer object containing the measure identifier of the deleted measure.
 
 *Input parameters*:
-- **username**:
-- **mid**:
+- **username**: The username related to the person that wants to delete a measures
+- **mid**: The identifier of the measure the user wants to delete
 
 ***
+
+
+# Backup requests (to check)
+
 
 - GET /measurestypes:
 Gives the possibility to get all the available measure types
