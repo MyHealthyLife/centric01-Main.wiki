@@ -104,6 +104,36 @@ No input parameter is required.
 
 ***
 
+
+### RegistrationHandler (/user/register path)
+
+- POST /:
+Registers a new user in the system. The caller must provide the Person object containing the data of the new user that wants to register into the system.
+
+*Input parameters*:
+- **Person object**: The Person object containing the data of the new user that wants to register into the system.
+
+***
+
+
+### SentencesHandler (/sentence path)
+
+- GET /sentence/random:
+Returns a random sentence to the caller. The returned object is a Sentence object coming from service02 and its retrievement is totally random.
+
+*Input parameters*:
+No input parameter is required
+
+***
+
+- GET /sentence/{username}:
+Returns a suggested sentence for that particular user identified by its username. The suggested sentence is calculated by the system by analysing all the measures contained in the measure history of a person. E.g. if the user has few steps and should improve with training, the system will suggest a specific sentence to motivate the user go out and run.
+
+*Input parameters*:
+- **username**: The username related to the person that wants to retrieve the suggested sentence.
+
+***
+
 - GET /measures/{username}/history:
 Gives the possibility to get all the history of the measures
 
