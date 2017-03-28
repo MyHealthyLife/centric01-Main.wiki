@@ -7,6 +7,7 @@ The main path that forms all the requests described in this document refer at th
 ## API documentation:
 
 The requests provided by the centric 2 service are divided in the following main handlers:
+- DataHandler
 - FoodHandler
 - DataHandler
 - GoalHandler
@@ -16,31 +17,51 @@ The requests provided by the centric 2 service are divided in the following main
 - SentencesHandler
 - UserMeasuresHandler
 
-### GoalHandler (/goals path)
+### DataHandler (/user/data path)
 
 - GET /users/data/{username}:
-Returns a Person object.
+Returns the Person object related to that username provided as input by the caller.
 
 *Input parameters*:
-- **username**:
+- **username**: The username related to the person that wants to retrieve the data.
 
 ***
 
-- PUT /users/data:
-Gives the possibility to change the user data
+- GET /users/data/telegram/{username}:
+Returns the Person object related to that telegram username provided as input by the caller.
 
 *Input parameters*:
-- **Person**:
+- **username**: The telegram username related to the person that wants to retrieve the data.
+
+***
+
+- GET /users/data/telegram/id/{telegramId}:
+Returns the Person object related to that telegram ID provided as input by the caller.
+
+*Input parameters*:
+- **telegramId**: The telegram identifier related to the person that wants to retrieve the data.
+
+***
+
+- PUT /users/data/{username}:
+Updates the data of a Person object. It will eventually return the same updated object if the process ends correctly.
+
+*Input parameters*:
+- **username**: The telegram username related to the person that wants to retrieve the data.
+- **Person object**: The Person object with the updated values. For more details about the Person object check service01.
 
 ***
 
 - DELETE /users/data:
-Gives the possibility to delete a user
+Deletes a Person from the database. All the related data will be deleted as well.
 
 *Input parameters*:
-- **username**:
+- **username**: The telegram username related to the person that wants to retrieve the data.
 
 ***
+
+
+### FoodHandler (/foods path)
 
 - GET /measures/{username}/history:
 Gives the possibility to get all the history of the measures
