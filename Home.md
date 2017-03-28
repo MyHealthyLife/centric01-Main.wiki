@@ -9,7 +9,6 @@ The main path that forms all the requests described in this document refer at th
 The requests provided by the centric 2 service are divided in the following main handlers:
 - DataHandler
 - FoodHandler
-- DataHandler
 - GoalHandler
 - ListMeasureTypes
 - PeopleHandler
