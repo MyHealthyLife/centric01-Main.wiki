@@ -133,6 +133,14 @@ Returns a suggested sentence for that particular user identified by its username
 
 ***
 
+- GET /sentence/weather/{username}:
+Returns a suggested sentence for that particular user based on the current local weather. The suggested sentence is calculated by the system by analysing the results coming from the external adapter (the one from openweather) and retrieving a possible sentence that tells the user how to train in all different weather configurations. E.g. if the local weather says it's raining, then the system will tell the user to do some indoor training/activity. The suggested sentence is returned as a custom object containing the two parts of the sentence (the one related to the weather and the one that tells the user what to do) and some useful weather information.
+
+*Input parameters*:
+- **username**: The username related to the person that wants to retrieve the suggested sentence.
+
+***
+
 
 ### UserMeasuresHandler (/measure path)
 
