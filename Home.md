@@ -90,11 +90,13 @@ Returns the [goals](#goals "") for all measures to that particular user identifi
 
 ### ListMeasureTypesHandler (/measuretypes path)
 
-- GET /:
-Returns all the measures available in the system. The measures are returned as a list of strings.
+- GET /measuretypes:
+Returns all the measures types available in the system (height, weight, etc..).
 
 *Input parameters*:
 No input parameter is required.
+
+The result of this request contains a list of [measureType](#measure_type "") object which contains only a string with the name of the category.
 
 ***
 
@@ -424,6 +426,28 @@ This object is defined by the following XML schema:
       <xs:element name="valueToReach" type="xs:double" minOccurs="0"/>
     </xs:sequence>
   </xs:complexType>
+</xs:schema>
+
+```
+
+***
+
+- <a name="measure_type"></a> **measure type list**
+
+This object contains a list of *measureType* object which contains only a string with the name of the category.
+
+These objects are defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:tns="http://soap.dataservice.myhealthylife/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://soap.dataservice.myhealthylife/">
+
+  <xs:element name="measureTypes" type="tns:measureTypeList"/>
+  <xs:complexType name="measureTypeList">
+    <xs:sequence>
+      <xs:element name="measureType" type="xs:string" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
 </xs:schema>
 
 ```
