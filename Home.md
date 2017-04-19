@@ -17,6 +17,7 @@ The requests provided by the centric 2 service are divided in the following main
 - RegistrationHandler
 - SentencesHandler
 - UserMeasuresHandler
+- WeatherForecast
 
 ### DataHandler (/user/data path)
 
@@ -201,6 +202,19 @@ Deletes a specific [measure](#measure "") for a specific person identified by it
 *Path parameters*:
 - **username**: The username related to the person that wants to delete a measures
 - **mid**: The identifier of the measure the user wants to delete
+
+***
+
+# WeatherForecast (/weather)
+
+- GET /weather/{username}:
+
+This method return the weather forecast for the area into a specific person live.
+
+This method returns a [Current](#current "") object which contains the weather information.
+
+*Path parameters*:
+- **username**: The username of the person who want to get the weather forecast.
 
 ***
 
@@ -628,4 +642,122 @@ The Measure object is defined by the following XML schema:
     </xs:sequence>
   </xs:complexType>
 </xs:schema>
+```
+
+***
+
+- <a name="current"></a> **Current**
+
+This object contain the weather condition of a specific area. It contains:
+
+- location information;
+- temperature information;
+- humidity information;
+- pressure information;
+- wind information;
+- clouds information;
+- visibility information;
+- precipitation information;
+- weather information (sunny, cloudy, rainy, etc..)
+- the date on which this information has been updated last time.
+
+
+The *Current* object is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:tns="http://soap.dataservice.myhealthylife/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://soap.dataservice.myhealthylife/">
+  <xs:element name="current" type="tns:current_type"/>
+  <xs:complexType name="current_type">
+    <xs:sequence>
+      <xs:element name="city" type="tns:city_type"/>
+      <xs:element name="temperature" type="tns:temperature_type"/>
+      <xs:element name="humidity" type="tns:umidity_type"/>
+      <xs:element name="pressure" type="tns:pressure_type"/>
+      <xs:element name="wind" type="tns:wind_type"/>
+      <xs:element name="clouds" type="tns:clouds_type"/>
+      <xs:element name="visibility" type="tns:visibility_type"/>
+      <xs:element name="precipitation" type="tns:precipitation_type"/>
+      <xs:element name="weather" type="tns:weather_type"/>
+      <xs:element name="lastupdate" type="tns:lastupdate_type"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="city_type">
+    <xs:sequence>
+      <xs:element name="coord" type="tns:coord_type"/>
+      <xs:element name="country" type="xs:string"/>
+      <xs:element name="sun" type="tns:sun_type"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:long"/>
+    <xs:attribute name="name" type="xs:string"/>
+  </xs:complexType>
+  <xs:complexType name="coord_type">
+    <xs:sequence/>
+    <xs:attribute name="lon" type="xs:float"/>
+    <xs:attribute name="lat" type="xs:float"/>
+  </xs:complexType>
+  <xs:complexType name="sun_type">
+    <xs:sequence/>
+    <xs:attribute name="rise" type="xs:dateTime"/>
+    <xs:attribute name="set" type="xs:dateTime"/>
+  </xs:complexType>
+  <xs:complexType name="temperature_type">
+    <xs:sequence/>
+    <xs:attribute name="value" type="xs:float"/>
+    <xs:attribute name="min" type="xs:float"/>
+    <xs:attribute name="max" type="xs:float"/>
+    <xs:attribute name="unit" type="xs:string"/>
+  </xs:complexType>
+  <xs:complexType name="umidity_type">
+    <xs:sequence/>
+    <xs:attribute name="value" type="xs:float"/>
+    <xs:attribute name="unit" type="xs:string"/>
+  </xs:complexType>
+  <xs:complexType name="pressure_type">
+    <xs:sequence/>
+    <xs:attribute name="value" type="xs:float"/>
+    <xs:attribute name="unit" type="xs:string"/>
+  </xs:complexType>
+  <xs:complexType name="wind_type">
+    <xs:sequence>
+      <xs:element name="speed" type="tns:speed_type"/>
+      <xs:element name="gusts" type="xs:string"/>
+      <xs:element name="direction" type="tns:direction_type"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="speed_type">
+    <xs:sequence/>
+    <xs:attribute name="value" type="xs:float"/>
+    <xs:attribute name="name" type="xs:string"/>
+  </xs:complexType>
+  <xs:complexType name="direction_type">
+    <xs:sequence/>
+    <xs:attribute name="value" type="xs:float"/>
+    <xs:attribute name="code" type="xs:string"/>
+    <xs:attribute name="name" type="xs:string"/>
+  </xs:complexType>
+  <xs:complexType name="clouds_type">
+    <xs:sequence/>
+    <xs:attribute name="value" type="xs:float"/>
+    <xs:attribute name="name" type="xs:string"/>
+  </xs:complexType>
+  <xs:complexType name="visibility_type">
+    <xs:sequence/>
+    <xs:attribute name="value" type="xs:float"/>
+  </xs:complexType>
+  <xs:complexType name="precipitation_type">
+    <xs:sequence/>
+    <xs:attribute name="mode" type="xs:string"/>
+  </xs:complexType>
+  <xs:complexType name="weather_type">
+    <xs:sequence/>
+    <xs:attribute name="number" type="xs:float"/>
+    <xs:attribute name="value" type="xs:string"/>
+    <xs:attribute name="icon" type="xs:string"/>
+  </xs:complexType>
+  <xs:complexType name="lastupdate_type">
+    <xs:sequence/>
+    <xs:attribute name="value" type="xs:dateTime"/>
+  </xs:complexType>
+</xs:schema>
+
 ```
