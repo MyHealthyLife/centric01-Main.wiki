@@ -69,7 +69,9 @@ Deletes a Person from the database. All the related data will be deleted as well
 - GET /foods/{username}:
 Returns the suggested foods for that particular user identified by its username. The suggested foods are calculated by the system by analysing all the measures contained in the measure history of a person. E.g. if the user gains weight and is already fat, the system will suggest foods with lower amount of calories.
 
-*Input parameters*:
+This request return a [Foods](#foods "") object which contains a list of [Food](#food "") objects.
+
+*Path parameters*:
 - **username**: The username related to the person that wants to retrieve the suggested foods.
 
 ***
@@ -260,7 +262,7 @@ This object contains all the personal information of the person. It contains:
 - the username of the telegram account of the person;
 - the ID of the telegram account of the person
 - A boolean value which specify if the telegram account of the person is visible.
-- the [CurrentHealth](#current).
+- the current health state of the person.
 
 The *Person* object is defined by the following XML schema:
 
@@ -312,3 +314,67 @@ The *Person* object is defined by the following XML schema:
 ```
 
 ***
+
+- <a name="foods"></a>**Foods**
+
+This object contains a list of [Food](#food "") object and it is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:tns="http://soap.nutritionservice.myhealthylife/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://soap.nutritionservice.myhealthylife/">
+  <xs:element name="food" type="tns:food"/>
+  <xs:element name="foodType" type="tns:foodType"/>
+  <xs:element name="foods" type="tns:foodList"/>
+  <xs:complexType name="foodList">
+    <xs:sequence>
+      <xs:element name="food" type="tns:food" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="food">
+    <xs:sequence>
+      <xs:element name="idFood" type="xs:long" minOccurs="0"/>
+      <xs:element name="name" type="xs:string" minOccurs="0"/>
+      <xs:element name="calories" type="xs:int" minOccurs="0"/>
+      <xs:element name="foodType" type="tns:foodType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="foodType">
+    <xs:sequence>
+      <xs:element name="idFoodType" type="xs:long" minOccurs="0"/>
+      <xs:element name="category" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
+
+```
+
+***
+
+- <a name="food"></a>**Food**
+
+This object contains all the information about a specific food.
+It contains:
+
+- the id of the food;
+- the name of the food;
+- the amount of the calories of the food;
+- the data about the category which the food belong to (fruit, vegetables, etc...).
+
+The *Food* object is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:tns="http://soap.nutritionservice.myhealthylife/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://soap.nutritionservice.myhealthylife/">
+
+  <xs:element name="food" type="tns:food"/>
+
+  <xs:complexType name="food">
+    <xs:sequence>
+      <xs:element name="idFood" type="xs:long" minOccurs="0"/>
+      <xs:element name="name" type="xs:string" minOccurs="0"/>
+      <xs:element name="calories" type="xs:int" minOccurs="0"/>
+      <xs:element name="foodType" type="tns:foodType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
+
+```
