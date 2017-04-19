@@ -155,48 +155,50 @@ Returns a suggested [sentence](#sentence "") for that particular user based on t
 - GET /measure/{username}/history:
 Returns the measure history of a specific person identified by its username. The measure history contains all the measures registered in the system for that particular user.
 
-*Input parameters*:
+This request return a [MeasureHistory](#measure_history "") object.
+
+*Path parameters*:
 - **username**: The username related to the person that wants to retrieve his/her entire measure history
 
 ***
 
 - GET /measure/{username}/{mid}:
-Returns a specific measure (identified by its measure id) of a specific person identified by its username. The object returned is a Measure object and contains all the information regarding that particular measure (such as measure id, measure value, type...)
+Returns a specific [measure](#measure "") (identified by its measure id) of a specific person identified by its username. The object returned is a Measure object and contains all the information regarding that particular measure (such as measure id, measure value, type...)
 
-*Input parameters*:
+*Path parameters*:
 - **username**: The username related to the person that wants to retrieve one of his/her measures
 - **mid**: The identifier of the measure the user wants to retrieve
 
 ***
 
 - PUT /measures/{username}/{mid}:
-Updates a specific measure (identified by its measure id) of a specific person identified by its username. The caller must provide the Measure object with the updated values. The object returned is the updated Measure object.
+Updates a specific [measure](#measure "") (identified by its measure id) of a specific person identified by its username. The caller must provide the Measure object with the updated values. The object returned is the updated Measure object.
 
-*Input parameters*:
+*Path parameters*:
 - **username**: The username related to the person that wants to retrieve one of his/her measures
 - **mid**: The identifier of the measure the user wants to update
 
-*Body*:
-- **Measure object**: The Measure object containing the updated values for that measure.
+*Body of the request*:
+- **Measure object**: The [Measure](#measure "") object containing the updated values for that measure.
 
 ***
 
 - POST /measures/{username}/{mid}:
 Creates a measure for a specific person identified by its username. The caller must provide the Measure object that wants to create. The object returned is the created Measure object.
 
-*Input parameters*:
+*Path parameters*:
 - **username**: The username related to the person that wants to create a measures
 - **mid**: The identifier of the measure the user wants to create
 
-*Body*:
-- **Measure object**: The Measure object containing the measure the user wants to create.
+*Body of the request*:
+- **Measure object**: The [Measure](#measure "") object containing the measure the user wants to create.
 
 ***
 
 - DELETE /measures/{username}/{mid}:
-Deletes a specific measure for a specific person identified by its username. The caller must provide the identifier of the Measure object that wants to delete. The object returned is a single Integer object containing the measure identifier of the deleted measure.
+Deletes a specific [measure](#measure "") for a specific person identified by its username. The caller must provide the identifier of the Measure object that wants to delete. The object returned is a single Integer object containing the measure identifier of the deleted measure.
 
-*Input parameters*:
+*Path parameters*:
 - **username**: The username related to the person that wants to delete a measures
 - **mid**: The identifier of the measure the user wants to delete
 
@@ -549,7 +551,7 @@ The *Sentence* object is defined by the following XML schema:
 
 ***
 
-- <a name="sentence_type"></a> *SentenceType*
+- <a name="sentence_type"></a> **SentenceType**
 
 This object represents the type related to a sentence and contains:
 
@@ -572,4 +574,58 @@ This object is defined by the following XML schema:
   </xs:complexType>
 </xs:schema>
 
+```
+***
+
+- <a name="measure_history"></a> **MeasureHistory**
+
+This object contains a list of [Measure](#measure "") objects and it is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:tns="http://soap.dataservice.myhealthylife/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://soap.dataservice.myhealthylife/">
+
+  <xs:element name="measure_hystory" type="tns:measureHistory"/>
+
+  <xs:complexType name="measure">
+    <xs:sequence>
+      <xs:element name="dateRegistered" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="measureType" type="xs:string" minOccurs="0"/>
+      <xs:element name="measureValue" type="xs:double" minOccurs="0"/>
+      <xs:element name="mid" type="xs:long"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="measureHistory">
+    <xs:sequence>
+      <xs:element name="measures" type="tns:measure" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
+```
+***
+
+- <a name="measure"></a> **Measure**
+
+This object represent a measure, it contains:
+
+- the name of the measure;
+- the type of the measure (e.g. steps, height, etc..);
+- the value of the measure.
+
+
+The Measure object is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:tns="http://soap.dataservice.myhealthylife/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://soap.dataservice.myhealthylife/">
+
+  <xs:element name="measure" type="tns:measure"/>
+
+  <xs:complexType name="measure">
+    <xs:sequence>
+      <xs:element name="dateRegistered" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="measureType" type="xs:string" minOccurs="0"/>
+      <xs:element name="measureValue" type="xs:double" minOccurs="0"/>
+      <xs:element name="mid" type="xs:long"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
 ```
