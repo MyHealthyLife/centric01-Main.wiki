@@ -103,8 +103,8 @@ The result of this request contains a list of [measureType](#measure_type "") ob
 
 ### PeopleHandler (/people path)
 
-- GET /:
-Returns all the people present in the database of service01. The list of people is returned in a PeopleList.
+- GET /people:
+Returns all the people present in the database of service01. The list of people is returned in a [PeopleList](#people "").
 
 *Input parameters*:
 No input parameter is required.
@@ -315,6 +315,64 @@ The *Person* object is defined by the following XML schema:
 </xs:schema>
 ```
 
+***
+- <a name="people"></a> **PeopleList**
+
+This object contain a list of [Person](#person "") objects and it is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:tns="http://soap.dataservice.myhealthylife/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://soap.dataservice.myhealthylife/">
+
+  <xs:element name="people" type="tns:people"/>
+
+  <xs:complexType name="people">
+    <xs:sequence>
+      <xs:element name="person" type="tns:person" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="person">
+    <xs:sequence>
+      <xs:element name="birthdate" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="city" type="xs:string" minOccurs="0"/>
+      <xs:element name="country" type="xs:string" minOccurs="0"/>
+      <xs:element name="firstname" type="xs:string" minOccurs="0"/>
+      <xs:element name="healthProfile" type="tns:healthProfile" minOccurs="0"/>
+      <xs:element name="idPerson" type="xs:long"/>
+      <xs:element name="lastname" type="xs:string" minOccurs="0"/>
+      <xs:element name="password" type="xs:string" minOccurs="0"/>
+      <xs:element name="sex" type="xs:string" minOccurs="0"/>
+      <xs:element name="telegramID" type="xs:string" minOccurs="0"/>
+      <xs:element name="telegramUsername" type="xs:string" minOccurs="0"/>
+      <xs:element name="username" type="xs:string" minOccurs="0"/>
+      <xs:element name="usernameVisible" type="xs:boolean" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="healthProfile">
+    <xs:sequence>
+      <xs:element name="currentHealth" type="tns:currentHealth" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="currentHealth">
+    <xs:sequence>
+      <xs:element name="measure" type="tns:measure" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="measure">
+    <xs:sequence>
+      <xs:element name="dateRegistered" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="measureType" type="xs:string" minOccurs="0"/>
+      <xs:element name="measureValue" type="xs:double" minOccurs="0"/>
+      <xs:element name="mid" type="xs:long"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="measureHistory">
+    <xs:sequence>
+      <xs:element name="measures" type="tns:measure" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
+
+```
 ***
 
 - <a name="foods"></a>**Foods**
