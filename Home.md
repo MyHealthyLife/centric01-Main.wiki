@@ -80,9 +80,9 @@ This request return a [Foods](#foods "") object which contains a list of [Food](
 ### GoalHandler (/user/goals path)
 
 - GET /user/goals/{username}:
-Returns the goals for all measures to that particular user identified by its username. The username is sent as input by the caller.
+Returns the [goals](#goals "") for all measures to that particular user identified by its username. The username is sent as input by the caller.
 
-*Input parameters*:
+*Path parameters*:
 - **username**: The username related to the person that wants to retrieve his/her goals for all the measures available in the system.
 
 ***
@@ -375,6 +375,55 @@ The *Food* object is defined by the following XML schema:
     </xs:sequence>
   </xs:complexType>
 
+</xs:schema>
+
+```
+***
+
+- <a name="goals"></a> **Goals**
+
+This object contain a list of [Goals](#goal "") object and it is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0">
+  <xs:element name="goal" type="goal"/>
+  <xs:element name="goal_element" type="goalList"/>
+  <xs:complexType name="goalList">
+    <xs:sequence>
+      <xs:element name="goals" type="goal" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="goal">
+    <xs:sequence>
+      <xs:element name="actualValue" type="xs:double" minOccurs="0"/>
+      <xs:element name="difference" type="xs:double" minOccurs="0"/>
+      <xs:element name="goalName" type="xs:string" minOccurs="0"/>
+      <xs:element name="valueToReach" type="xs:double" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
+
+```
+***
+
+- <a name="goal"></a> **Goal**
+
+This object represent the goal of a person on a specific parameters. It contains the optimal value for a parameter for a person and the total to gain or less in order to obtain the optimal value.
+
+This object is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0">
+  <xs:element name="goal" type="goal"/>
+
+  <xs:complexType name="goal">
+    <xs:sequence>
+      <xs:element name="actualValue" type="xs:double" minOccurs="0"/>
+      <xs:element name="difference" type="xs:double" minOccurs="0"/>
+      <xs:element name="goalName" type="xs:string" minOccurs="0"/>
+      <xs:element name="valueToReach" type="xs:double" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
 </xs:schema>
 
 ```
