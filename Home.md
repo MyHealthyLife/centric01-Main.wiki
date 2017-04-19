@@ -45,18 +45,20 @@ Returns the [Person](#person "") object related to that telegram ID provided as 
 ***
 
 - PUT /users/data/{username}:
-Updates the data of a Person object. It will eventually return the same updated object if the process ends correctly.
+Updates the data of a [Person](#person "") object. It will eventually return the same updated object if the process ends correctly.
 
-*Input parameters*:
+*Path parameters*:
 - **username**: The telegram username related to the person that wants to retrieve the data.
-- **Person object**: The Person object with the updated values. For more details about the Person object check service01.
+
+*Body of the request:*
+- **Person object**: The [Person](#person "") object with the updated values.
 
 ***
 
-- DELETE /users/data:
+- DELETE /users/data/{username}:
 Deletes a Person from the database. All the related data will be deleted as well.
 
-*Input parameters*:
+*Path parameters*:
 - **username**: The telegram username related to the person that wants to retrieve the data.
 
 ***
