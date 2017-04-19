@@ -219,49 +219,6 @@ This method returns a [Current](#current "") object which contains the weather i
 ***
 
 
-# Backup requests (to check)
-
-
-- GET /measurestypes:
-Gives the possibility to get all the available measure types
-
-
-***
-
-- GET /users/goal:
-Returns the Goal object containing the current value and the optimal value the user needs to reach.
-
-*Input parameters*:
-- **username**:
-
-***
-
-- POST /users/register:
-Gives the possibility to register new users
-
-*Input parameters*:
-- **username**:
-
-***
-
-- GET /sentences/random:
-Returns a random sentence
-
-***
-
-- GET /sentences{username}:
-Returns a specific sentence based on the history of the person
-
-*Input parameters*:
-- **username**:
-
-***
-
-- GET /foods/{username}:
-Returns specific foods based on the history of the person
-
-*Input parameters*:
-- **username**:
 
 # Objects description:
 
