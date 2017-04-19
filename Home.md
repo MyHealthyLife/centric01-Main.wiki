@@ -114,11 +114,11 @@ No input parameter is required.
 
 ### RegistrationHandler (/user/register path)
 
-- POST /:
+- POST /user/register:
 Registers a new user in the system. The caller must provide the Person object containing the data of the new user that wants to register into the system.
 
-*Input parameters*:
-- **Person object**: The Person object containing the data of the new user that wants to register into the system.
+*Body of the request*:
+- **Person object**: The [Person](#person "") object containing the data of the new user that wants to register into the system.
 
 ***
 
