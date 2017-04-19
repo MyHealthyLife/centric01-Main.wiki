@@ -126,7 +126,7 @@ Registers a new user in the system. The caller must provide the Person object co
 ### SentencesHandler (/sentence path)
 
 - GET /sentence/random:
-Returns a random sentence to the caller. The returned object is a Sentence object coming from service02 and its retrievement is totally random.
+Returns a random sentence to the caller. The returned object is a [Sentence](#sentence "") object coming from service02 and its retrievement is totally random.
 
 *Input parameters*:
 No input parameter is required
@@ -134,17 +134,17 @@ No input parameter is required
 ***
 
 - GET /sentence/{username}:
-Returns a suggested sentence for that particular user identified by its username. The suggested sentence is calculated by the system by analysing all the measures contained in the measure history of a person. E.g. if the user has few steps and should improve with training, the system will suggest a specific sentence to motivate the user go out and run.
+Returns a suggested [sentence](#sentence "") for that particular user identified by its username. The suggested sentence is calculated by the system by analysing all the measures contained in the measure history of a person. E.g. if the user has few steps and should improve with training, the system will suggest a specific sentence to motivate the user go out and run.
 
-*Input parameters*:
+*Path parameters*:
 - **username**: The username related to the person that wants to retrieve the suggested sentence.
 
 ***
 
 - GET /sentence/weather/{username}:
-Returns a suggested sentence for that particular user based on the current local weather. The suggested sentence is calculated by the system by analysing the results coming from the external adapter (the one from openweather) and retrieving a possible sentence that tells the user how to train in all different weather configurations. E.g. if the local weather says it's raining, then the system will tell the user to do some indoor training/activity. The suggested sentence is returned as a custom object containing the two parts of the sentence (the one related to the weather and the one that tells the user what to do) and some useful weather information.
+Returns a suggested [sentence](#sentence "") for that particular user based on the current local weather. The suggested sentence is calculated by the system by analysing the results coming from the external adapter (the one from openweather) and retrieving a possible sentence that tells the user how to train in all different weather configurations. E.g. if the local weather says it's raining, then the system will tell the user to do some indoor training/activity. The suggested sentence is returned as a custom object containing the two parts of the sentence (the one related to the weather and the one that tells the user what to do) and some useful weather information.
 
-*Input parameters*:
+*Path parameters*:
 - **username**: The username related to the person that wants to retrieve the suggested sentence based on the local weather information.
 
 ***
@@ -506,6 +506,70 @@ These objects are defined by the following XML schema:
     </xs:sequence>
   </xs:complexType>
 
+</xs:schema>
+
+```
+
+***
+
+- <a name="sentence"></a> **Sentence**
+
+This object represent a single sentence and contains:
+
+- the id (identifier) of the sentence;
+- the text of the sentence;
+- the URL for the image related to that sentence;
+- the [SentenceType](#sentence_type "") reference for the type related to the sentence;
+
+The *Sentence* object is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:tns="http://soap.sentencegenerator.myhealthylife/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://soap.sentencegenerator.myhealthylife/">
+  <xs:element name="sentence" type="tns:sentence"/>
+  <xs:element name="sentenceType" type="tns:sentenceType"/>
+  <xs:complexType name="sentence">
+    <xs:sequence>
+      <xs:element name="idSentence" type="xs:long" minOccurs="0"/>
+      <xs:element name="text" type="xs:string" minOccurs="0"/>
+      <xs:element name="url" type="xs:string" minOccurs="0"/>
+      <xs:element name="sentenceType" type="tns:sentenceType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="sentenceType">
+    <xs:sequence>
+      <xs:element name="idSentenceType" type="xs:long" minOccurs="0"/>
+      <xs:element name="name" type="xs:string" minOccurs="0"/>
+      <xs:element name="motive" type="xs:boolean" minOccurs="0"/>
+      <xs:element name="privateType" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
+
+```
+
+***
+
+- <a name="sentence_type"></a> *SentenceType*
+
+This object represents the type related to a sentence and contains:
+
+- the id (identifier) of the type;
+- the name of the type;
+
+This object is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:tns="http://soap.sentencegenerator.myhealthylife/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://soap.sentencegenerator.myhealthylife/">
+
+  <xs:element name="sentenceType" type="tns:sentenceType"/>
+  <xs:complexType name="sentenceType">
+    <xs:sequence>
+      <xs:element name="idSentenceType" type="xs:long" minOccurs="0"/>
+      <xs:element name="name" type="xs:string" minOccurs="0"/>
+      <xs:element name="motive" type="xs:boolean" minOccurs="0"/>
+      <xs:element name="privateType" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
 </xs:schema>
 
 ```
