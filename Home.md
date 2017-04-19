@@ -1,8 +1,10 @@
-# Process Centric Service 1 (main):
+﻿# Process Centric Service 1 (main):
 
 This is the first centric service for MyHealthyLife application. As for the centric 2 this service has to integrate all the data coming from the 4 primitive services. It performs requests for retrieving persons (and editing their data), the suggested foods, the goals for a user, the available measure types. The service also offers the possibility to register new users and get suggested sentences based on the measures of a particular user. These are all functions that provide a 'personal' interface for the end user, in the sense that the handled content regards always the single user. It runs as a RESTful service and as so it uses GET, POST, PUT, DELETE methods following the REST directives.
 
 The main path that forms all the requests described in this document refer at the following link: [https://centric01-main.herokuapp.com/](https://centric01-main.herokuapp.com/).
+
+The WADL file can be found at the following link: [https://centric01-main.herokuapp.com/application.wadl](https://centric01-main.herokuapp.com/application.wadl "")
 
 ## API documentation:
 
@@ -19,25 +21,25 @@ The requests provided by the centric 2 service are divided in the following main
 ### DataHandler (/user/data path)
 
 - GET /users/data/{username}:
-Returns the Person object related to that username provided as input by the caller.
+Returns the [Person](#person "") object related to that username provided as input by the caller.
 
-*Input parameters*:
+*Path parameters*:
 - **username**: The username related to the person that wants to retrieve the data.
 
 ***
 
 - GET /users/data/telegram/{username}:
-Returns the Person object related to that telegram username provided as input by the caller.
+Returns the [Person](#person "") object related to that telegram username provided as input by the caller.
 
-*Input parameters*:
+*Path parameters*:
 - **username**: The telegram username related to the person that wants to retrieve the data.
 
 ***
 
 - GET /users/data/telegram/id/{telegramId}:
-Returns the Person object related to that telegram ID provided as input by the caller.
+Returns the [Person](#person "") object related to that telegram ID provided as input by the caller.
 
-*Input parameters*:
+*Path parameters*:
 - **telegramId**: The telegram identifier related to the person that wants to retrieve the data.
 
 ***
@@ -238,3 +240,73 @@ Returns specific foods based on the history of the person
 
 *Input parameters*:
 - **username**:
+
+# Objects description:
+
+- <a name="person"></a>**Person**
+
+This object contains all the personal information of the person. It contains:
+
+- the id of the person;
+- the name of the person;
+- the surname;
+- the birthrate;
+- the username;
+- the password;
+- the city into the person live;
+- the country into the person live;
+- the username of the telegram account of the person;
+- the ID of the telegram account of the person
+- A boolean value which specify if the telegram account of the person is visible.
+- the [CurrentHealth](#current).
+
+The *Person* object is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:tns="http://soap.dataservice.myhealthylife/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://soap.dataservice.myhealthylife/">
+
+    <xs:element name="person" type="tns:person"/>
+
+    <xs:complexType name="person">
+        <xs:sequence>
+            <xs:element name="birthdate" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="city" type="xs:string" minOccurs="0"/>
+            <xs:element name="country" type="xs:string" minOccurs="0"/>
+            <xs:element name="firstname" type="xs:string" minOccurs="0"/>
+            <xs:element name="healthProfile" type="tns:healthProfile_type" minOccurs="0"/>
+            <xs:element name="idPerson" type="xs:long"/>
+            <xs:element name="lastname" type="xs:string" minOccurs="0"/>
+            <xs:element name="password" type="xs:string" minOccurs="0"/>
+            <xs:element name="sex" type="xs:string" minOccurs="0"/>
+            <xs:element name="telegramID" type="xs:string" minOccurs="0"/>
+            <xs:element name="telegramUsername" type="xs:string" minOccurs="0"/>
+            <xs:element name="username" type="xs:string" minOccurs="0"/>
+            <xs:element name="usernameVisible" type="xs:boolean" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="healthProfile_type">
+        <xs:sequence>
+            <xs:element name="currentHealth" type="tns:currentHealth_type" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="currentHealth_type">
+        <xs:sequence>
+            <xs:element name="measure" type="tns:measure_type" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="measure_type">
+        <xs:sequence>
+            <xs:element name="dateRegistered" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="measureType" type="xs:string" minOccurs="0"/>
+            <xs:element name="measureValue" type="xs:double" minOccurs="0"/>
+            <xs:element name="mid" type="xs:long"/>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>
+```
+
+***
